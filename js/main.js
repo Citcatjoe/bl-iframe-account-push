@@ -94,8 +94,8 @@
       .to({}, 1.33, {})
       // HIGHLIGHT + GRAYSCALE IN
       .call(function() { $changing.addClass('animate-underline'); })
-      .to($phoneContainerInner, 0.53, { filter: "grayscale(100%)", ease: Power2.easeInOut })
-      .to($ringg, 0.67, { autoAlpha: 1, scale: 1, ease: Power4.easeInOut }, "-=0.53")
+      //.to($phoneContainerInner, 0.53, { filter: "grayscale(100%)", ease: Power2.easeInOut })
+      .to($ringg, 0.67, { autoAlpha: 1, scale: 1, ease: Power4.easeInOut })
       .call(function() { $ringg.addClass('is-highlighted'); }, null, null, "-=0.2")
       
       // HIGHLIGHT + GRAYSCALE OFF
@@ -107,8 +107,8 @@
       //.to({}, 1, {})
 
       // Animations des téléphones (à réutiliser plus tard)
-      .to($phoneImg1, 0.33, { autoAlpha: 0, ease: Power4.easeInOut }, "-=0.33")
-      .to($phoneContainerInner, 0.01, { filter: "grayscale(0%)", ease: Power2.easeInOut })
+      .to($phoneImg1, 0.33, { autoAlpha: 0, ease: Power4.easeInOut }, "-=0.63")
+      //.to($phoneContainerInner, 0.01, { filter: "grayscale(0%)", ease: Power2.easeInOut })
       .to($phoneImg2, 0.33, { autoAlpha: 1, ease: Power4.easeInOut }, "-=0.2")
 
 
