@@ -1,0 +1,13 @@
+# Fichiers système et build
+.DS_Store
+dist/
+node_modules/
+*.log
+
+# Fichiers de cache
+*.cache
+.vite/
+
+# Fichiers temporaires
+*.tmp
+*.temp

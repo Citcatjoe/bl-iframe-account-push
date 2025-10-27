@@ -1,0 +1,137 @@
+<!DOCTYPE HTML>
+<html lang="fr" class="relative overflow-hidden"> 
+	<head>
+		<script src="https://cdn.tailwindcss.com"></script>  
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+		
+		<!-- Anti-FOUC : Masquer le contenu jusqu'au chargement complet -->
+		<style>
+			.loading-hidden { 
+				visibility: hidden !important; 
+			}
+			.loading-hidden.loaded { 
+				visibility: visible !important; 
+			}
+			
+			/* Styles critiques pour éviter le FOUC */
+			.wrapper {
+				overflow: hidden;
+				width: 100%;
+				aspect-ratio: 6/5;
+				height: auto;
+			}
+			@media (min-width: 480px) {
+				.wrapper {
+					aspect-ratio: initial;
+					width: 100%;
+					height: 305px;
+				}
+			}
+			.col1 {
+				width: 16px;
+			}
+			@media (min-width: 400px) {
+				.col1 {
+					width: 150px;
+				}
+			}
+			.bg {
+				background-image: url('../img/bg-texture.png');
+				background-size: cover;
+				background-position: center;
+				padding: 12px 0 0 12px;
+				top: 48px;
+				right: 0;
+				bottom: 0;
+				left: 0;
+			}
+			@media (min-width: 400px) {
+				.bg {
+					top: 25px;
+				}
+			}
+		</style>
+		
+		<script>window.blickDataLayer = [];</script>
+		<!-- OneTrust Cookies Consent Notice start for blick.ch -->
+		<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="d57e5842-f42f-46bc-a4ea-4a82bd82322c" ></script>
+		<script type="text/javascript">
+		function OptanonWrapper() { } 
+		</script>
+		<!-- OneTrust Cookies Consent Notice end for blick.ch --> 
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="https://utils.blick.ch/static/global/css/base.css" />
+        <title>Iframe account push</title>
+		
+
+		
+	</head>
+	<body class="bg-white loading-hidden"> 
+		<!--<a href="" target="_parent" id="link"> -->
+			<div class="wrapper flex relative">
+
+
+				<div class="col1">
+					<!--<img src="img/logo-blick-polaris.svg" alt="" class="logo absolute">-->
+					<svg class="logo absolute" viewBox="0 0 99.939 36.441">
+						<path id="Blick_Logo_Rot_RGB" d="M14.157,21.671H8.328V28.3h5.829a3.313,3.313,0,1,0,0-6.626M12.91,9.8H8.328v6.35H12.91a3.175,3.175,0,1,0,0-6.35M26.1,25.4A10.243,10.243,0,0,1,15.824,35.611H0V2.485H14.713a9.69,9.69,0,0,1,9.717,9.663,9.573,9.573,0,0,1-1.8,5.6A10.167,10.167,0,0,1,26.1,25.4M41.641,35.611h8.328V12.423H41.641v23.19Zm58.3,0H90.222l-6.94-9.2v9.2H74.954V1.381h8.328V20.7l6.663-8.282h9.439L90.5,23.465Zm-71.068,0H37.2V1.381H28.871V35.613ZM41.085,4.694A4.719,4.719,0,1,1,45.8,9.386a4.707,4.707,0,0,1-4.718-4.692M68.847,19.6l3.608-5.8A12.162,12.162,0,0,0,65.237,11.6a12.423,12.423,0,1,0,0,24.846,12.162,12.162,0,0,0,7.218-2.209l-3.608-5.8a6.751,6.751,0,0,1-3.054.828,5.245,5.245,0,1,1,0-10.491,6.776,6.776,0,0,1,3.054.828" />
+					</svg>
+				</div>
+				<div class="col2 relative flex-1">
+
+                    
+					
+					<div class="bg absolute">
+						<span class="block w-full text-blick line1">Le darkmode<br>est disponible!</span>
+						<span class="block w-full line2">Activez-le dès<br>à présent dans<br>votre <span class="changing">profil</span></span>
+						<!--<div class="btn-container absolute bottom-4">
+							<img src="img/btn-gstore-b.png" alt="" class="img-btn drop-shadow-sm mb-2">
+							<img src="img/btn-astore-b.png" alt="" class="img-btn drop-shadow-sm">
+							<img src="img/qr-code.png" alt="" class="img-qr drop-shadow-md">
+						</div> -->
+						<div class="absolute phone-container">
+                            <span class="ringg"></span>
+							<div class="phone-container-inner">
+								<img src="img/phone-base.png" class="phone">
+								<img src="img/img-slide-3.png" class="phone phone-img-1 absolute top-0 left-0">
+								<img src="img/img-slide-4.png" class="phone phone-img-2 absolute top-0 left-0">
+								<!--<img src="img/img-slide-3.png" class="phone phone-img-3 absolute top-0 left-0">
+								<img src="img/img-slide-4.png" class="phone phone-img-4 absolute top-0 left-0">
+								<img src="img/img-slide-5.png" class="phone phone-img-5 absolute top-0 left-0">
+								<img src="img/phone-white.png" class="phone phone-img-white absolute top-0 left-0"> -->
+							</div>
+						</div>
+					</div> 
+				</div>
+			</div>
+		<!--</a>-->
+
+		<script id="item-template" type="text/x-handlebars-template">
+			{{#each item}}
+			<li class="mt-10">
+				<img src="" alt="" class="product-img">
+				<div class="product-values">
+					<span>{{name}}</span><br>
+					<span>{{symbol}}, ???</span><br>
+					<span>{{current_price}}</span><br>
+					<span>
+						<img src="img/this/arrow-up.svg" alt="" class="float-left" id="arrow-up">
+						<img src="img/this/arrow-down.svg" alt="" class="float-left" id="arrow-down">
+						<span id="product-24h-value">{{market_cap_change_percentage_24h}}</span>
+					</span><br>
+				</div>
+			</li>
+			{{/each}}
+		</script>
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js"></script>
+		<script src="/js/vendor/modernizr-3.11.2.min.js"></script> 
+		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+		<script type="module" src="/js/main.js"></script>
+		<script type="module" src="/main.js"></script>
+		<script type="text/javascript" src="https://www.blick.ch/assets/iframeHeightAdjustment.js"></script>
+	</body>
+</html>

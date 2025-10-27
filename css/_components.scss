@@ -1,0 +1,554 @@
+.changing {
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s ease;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #ff0000; // Rouge pour debug
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.15s ease;
+    }
+    
+    // Test au hover pour vérifier que ça marche
+    &:hover::after {
+        transform: scaleX(1);
+        background-color: var(--color-fill-brand); // Vert au hover
+    }
+    
+    // Classe pour animation GSAP
+    &.animate-underline::after {
+        transform: scaleX(1);
+        background-color: var(--color-fill-brand); // Rouge pour debug
+    }
+
+    &.animate-underline {
+        color: var(--color-fill-brand);
+        transition: all 0.2s ease;
+    }
+    
+    // Pour l'animation au hover (optionnel)
+    // &:hover::after {
+    //     transform: scaleX(1);
+    // }
+}
+
+.ringg
+{
+    position: absolute;
+    top: 11px;
+    right: 8px;
+    width: 25px;
+    height: 25px;
+    
+    border-radius: 50%;
+    border: 4px solid var(--color-stroke-brand);
+    z-index: 1;
+
+    @include breakpoint(min, 375px) {
+        top: 13px;
+        right: 10px;
+    };
+
+    
+
+    @include breakpoint(min, 400px) {
+        top: 20px;
+        right: 14px;
+        width: 35px;
+        height: 35px;
+    };
+}
+
+
+.is-highlighted {
+  -webkit-animation: cd-pulse 1s infinite;
+  -moz-animation: cd-pulse 1s infinite;
+  animation: cd-pulse 1s infinite;
+  -webkit-animation-delay: 0.5s;
+  -moz-animation-delay: 0.5s;
+  animation-delay: 0.5s;
+}
+
+@-webkit-keyframes cd-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-fill-brand);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+}
+@-moz-keyframes cd-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-fill-brand);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+}
+@keyframes cd-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-fill-brand);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+}
+
+
+.menu_overlay
+{
+    opacity: 0;
+    visibility: hidden;
+    transition: all .2s;
+
+    &.is-visible 
+    {
+        opacity: .5;
+        visibility: visible;
+        transition: all .2s;
+    }
+}
+
+
+.qr-code
+{
+    width: 50%;
+
+    // 2 cases
+    @include breakpoint(min, small) {
+        width: 60%
+     };
+
+     // 3 cases
+    @include breakpoint(min, medium) {
+        width: 50%;
+    }
+}
+ 
+
+ 
+.wrapper
+{   
+    overflow: hidden;
+    // mobile carré
+    //height: auto;
+    //height: 250px !important;
+    width: 100%;
+    aspect-ratio: 6/5;
+    height: auto;
+    background: var(--color-fill-default);
+    
+
+    // 2 cases
+    @include breakpoint(min, small) {
+       aspect-ratio: initial;
+       width: 100%;
+       height: 305px;
+       //background-size: cover;
+    };
+      
+    // 3 cases
+    // @include breakpoint(min, medium) {
+    //     display: block !important;
+    //     width: 100%;
+    //     height: 260px;
+    //     background-size: 100%;
+        
+    // }
+    .col1
+    {
+        width: 16px;
+
+        @include breakpoint(min, 400px) {
+            width: 150px;
+        };
+
+        .logo
+        {
+            width: 65px;
+            left: 16px;
+            top: 11px;
+
+            path {
+                fill: var(--color-fill-brand);
+            }
+
+            @include breakpoint(min, 400px) {
+                width: 100px;
+                left: 22px;
+                top: 22px;
+            };
+        }
+    }
+
+    .bg
+    {
+        //background-image: url('../img/bg-texture.png');
+        background-image: none;
+        background-size: cover;
+        background-position: center;
+
+        background-color: var(--color-fill-strong);
+        
+        padding: 12px 0 0 12px;
+
+        top: 48px;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        @include breakpoint(min, 400px) {
+            top: 25px;
+            padding: 20px 0 0 25px;
+        };
+    }
+    
+}
+
+.btn-container
+{
+
+    left: 12px;
+    z-index: 10;
+
+    @include breakpoint(min, 400px) {
+        left: 25px;
+    };
+
+    img
+    {
+        width: 116px;
+
+        @include breakpoint(min, 400px) {
+            width: 150px;
+        };
+    }
+
+    // .img-btn
+    // {
+    //     width: 116px;
+
+    //     @include breakpoint(min, 400px) {
+    //         width: 150px;
+    //         display: none;
+    //     };
+    // }
+
+    // .img-qr
+    // {
+    //     width: 116px;
+    //     display: none;
+
+    //     @include breakpoint(min, 400px) {
+    //         width: 150px;
+    //         display: block;
+    //     };
+    // }
+}
+
+.overlay
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 1;
+    z-index: 30;
+}
+
+
+.phone-container   
+{
+    z-index: 5;
+    //left: 50%;
+    right: 4vw;
+    top: 50%;
+    transform: translateY(-58%);
+
+    @include breakpoint(min, 375px) {
+        transform: translateY(-57%);
+        right: 6vw;
+    };
+
+    @include breakpoint(min, 400px) {
+        top: -13px;
+        transform: none;
+    };
+    
+}
+
+.phone
+{
+    width: 140px;
+    max-width: initial;
+
+    @include breakpoint(min, 375px) {
+        width: 150px;
+    };
+
+    @include breakpoint(min, 400px) {
+        width: 210px;
+    };
+}
+
+.phone-gif
+{
+    width: 44vw;
+    max-width: initial;
+
+    @include breakpoint(min, 375px) {
+        width: 45vw;
+    };
+
+    @include breakpoint(min, 400px) {
+        width: 233px;
+        // width: 180px;
+        // transform: rotate(10deg) translateX(-30px) translateY(-25px);
+    }
+}
+
+.wording2, .wording2b
+{
+    font-family: Inter !important;
+    
+}
+
+.wording2
+{
+    // 2 case   s
+    font-size: 12px;
+    @include breakpoint(min, small) {
+        display: none;
+    };
+
+}
+
+.wording2b
+{
+    display: none;
+    // 2 cases
+    @include breakpoint(min, small) {
+        display: block;
+        font-size: 16px;
+    };
+
+}
+
+.arrow
+{
+    // 2 cases
+    @include breakpoint(min, small) {
+        display: none;
+     };
+}
+
+.arrow2
+{
+    display: none;
+
+    // 2 cases
+    @include breakpoint(min, small) {
+        display: block;
+     };
+}
+
+.box-shadow
+{
+    box-shadow:
+    0.3px 0.8px 2.2px rgba(0, 0, 0, 0.02),
+    0.8px 1.9px 5.3px rgba(0, 0, 0, 0.028),
+    1.5px 3.5px 10px rgba(0, 0, 0, 0.035),
+    2.7px 6.3px 17.9px rgba(0, 0, 0, 0.042),
+    5px 11.7px 33.4px rgba(0, 0, 0, 0.05),
+    12px 28px 80px rgba(0, 0, 0, 0.07)
+  ;
+}
+
+.red-line
+{
+    width: 100%;
+    height: 5px;
+        background: #E20000;
+
+    @include breakpoint(min, medium) {
+        height: 5px;
+        background: #E20000;
+        width: 420px;
+    }
+}
+
+.logo-blick-2
+{
+    width: 90px;
+    height: auto;
+    top: 0;
+    left: 40px;
+}
+
+.logo-yuh-bg-rose
+{
+    width: auto !important;
+    height: 100% !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    // height: 308px !important;
+    // width: auto;
+    //box-shadow: -3px 0 30px black;
+
+    
+}
+
+.logo-yuh-bg-rose-mobile
+{
+    width: 200px;
+    bottom: -25px;
+    right: 0;
+}
+
+.logo-yuh-rose
+{
+    width: 100px;
+    height: auto;
+    right: 0;
+    bottom: -3px;
+
+    @include breakpoint(min, medium) {
+        width: 175px;
+        height: auto;
+        right: 0;
+        bottom: -4px;
+    }
+}
+
+.h-custom-yuh
+{
+    height: 308px;
+}
+
+.logos
+{
+    width: 100px;
+
+    @include breakpoint(min, medium) {
+        top: 15px;
+        left: 15px;
+        width: 146px;
+        height: auto;
+    }; 
+}
+
+.circle-1
+{
+    max-width: 3073px;
+    width: 3073px !important;
+    height: auto;
+}
+
+.circle-2
+{
+    right: 19.5%;
+    top: -15px;
+    
+    height: auto;
+}
+
+.circle-3
+{
+    top: 55px;
+    left: 27.5%;
+}
+
+.circle-a
+{
+    bottom: -140px;
+    left: -225px;
+
+    @include breakpoint(min, medium) {
+        bottom: -91px;
+        left: -168px;
+    }; 
+}
+
+.circle-b
+{
+    bottom: -150px;
+    left: -20px;
+
+    @include breakpoint(min, medium) {
+        bottom: -119px;
+        left: 58px;
+    }; 
+}
+
+.circle-c
+{
+    bottom: -260px;
+    right: -200px;
+
+    @include breakpoint(min, medium) {
+        bottom: -244px;
+        right: -90px;
+    }; 
+}
+
+.circle-d
+{
+    bottom: -130px;
+    right: -210px;
+
+    @include breakpoint(min, medium) {
+        bottom: -130px;
+        right: -120px;
+    }; 
+}
+
+.parallax
+{
+    aspect-ratio: 16/8;
+
+    
+}
+
+#parallax1 .parallax-bg
+{
+    height: 200%;
+    // position: relative;
+    top: -100%;
+}
+
+#parallax2 .parallax-bg
+{
+    height: 200%;
+    // position: relative;
+    top: -100%;
+}
+
+#parallax3 .parallax-bg
+{
+    height: 200%;
+    // position: relative;
+    top: -100%;
+}
+
+#parallax4 .parallax-bg
+{
+    height: 200%;
+    // position: relative;
+    top: -100%;
+}
+
+#parallax5 .parallax-bg
+{
+    height: 200%;
+    // position: relative;
+    top: -100%;
+}
